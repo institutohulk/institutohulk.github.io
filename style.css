@@ -496,3 +496,143 @@ header{z-index:100}
   nav a { min-height:46px; padding:11px 8px; font-size:15px; }
   nav a.active::after { display:none; }
 }
+
+
+/* === Instituto Hulk 5.7 | Mobile-first editorial: hero e história redesenhados === */
+/* Elementos de leitura progressiva: desktop mantém todos os conteúdos originais. */
+.hero-short,.story-mobile-lead,.mobile-control {display:none}
+.story-extra {display:block}
+
+@media (max-width:767px) {
+  /* Ritmo da página: menos blocos verticais e hierarquia mais clara. */
+  body {font-size:15px; line-height:1.55}
+  section {padding:43px 18px}
+  h2 {font-size:clamp(28px,8.2vw,38px);line-height:1.13;letter-spacing:-.035em}
+  .section-head {margin-bottom:19px;gap:5px}
+  .section-head small {font-size:10px;letter-spacing:.14em}
+
+  /* Hero em tela cheia: rostos visíveis na metade superior e mensagem legível embaixo. */
+  #inicio.hero {
+    display:flex; flex-direction:column; justify-content:flex-end; position:relative;
+    isolation:isolate; min-height:0; height:clamp(575px,calc(100svh - 68px),750px);
+    padding:0 23px 34px; gap:0; overflow:hidden; background:#07110c;
+  }
+  #inicio .hero-media {
+    position:absolute; inset:0; width:100%; height:100%; max-width:none; min-height:0;
+    margin:0; aspect-ratio:auto; border-radius:0; background:#07110c; box-shadow:none;
+    z-index:-1; overflow:hidden;
+  }
+  #inicio .hero-media img {
+    position:absolute; inset:0; width:100%; height:100%;border-radius:0;
+    object-fit:cover; object-position:52% 24%; filter:contrast(1.04) saturate(.97);
+  }
+  #inicio .hero-media::after {
+    content:"";display:block;position:absolute;inset:0;border-radius:0;z-index:1;
+    background:linear-gradient(180deg,rgba(6,16,11,.06) 7%,rgba(6,16,11,.02) 31%,rgba(6,16,11,.42) 47%,rgba(5,14,9,.93) 78%,#061009 100%);
+  }
+  #inicio .hero-copy {width:100%;max-width:520px;padding:0;z-index:2}
+  #inicio .hero-copy small {display:block;color:#a5ebba;font-size:10px;letter-spacing:.13em;line-height:1.5}
+  #inicio .hero-copy h1 {font-size:clamp(37px,9.8vw,49px);line-height:1.05;letter-spacing:-.045em;margin:11px 0 11px;text-wrap:balance;text-shadow:0 3px 18px #07130d88}
+  #inicio .hero-copy h1 em{color:#a5ebba}
+  #inicio .hero-long{display:none}
+  #inicio .hero-short {display:block;font-size:14px;line-height:1.5;color:#e5f1e8;margin:0 0 19px;max-width:35ch}
+  #inicio .hero-actions {display:flex;margin:0;gap:0}
+  #inicio .hero-actions .cta {min-height:44px;width:auto;padding:10px 21px;background:#dfc17d;border-radius:50px;font-size:13px;box-shadow:none}
+  #inicio .hero-actions .ghost {display:none}
+
+  /* Proposta direta: texto essencial + pilares horizontais, sem quatro telas de cartões. */
+  #proposta {background:#f6f8f2;padding-top:44px;padding-bottom:40px}
+  #proposta .proposal-intro{display:block}
+  #proposta .proposal-copy h2{font-size:clamp(29px,8vw,39px);margin:9px 0 13px}
+  #proposta .proposal-copy>p:not(.proposal-note){font-size:14px;line-height:1.6;margin-bottom:13px}
+  #proposta .proposal-copy>p:not(.proposal-note):nth-of-type(2){display:none}
+  #proposta .proposal-copy .proposal-note {font-size:12.5px;line-height:1.5;background:#eaf0e6;border-radius:8px;margin:12px 0 0}
+  #proposta .proposal-aside{display:none}
+  #proposta .proposal-pillars{
+    display:flex;overflow-x:auto;overscroll-behavior-inline:contain;gap:11px;
+    margin:19px -18px 0;padding:2px 18px 10px;scroll-snap-type:x mandatory;
+    scrollbar-width:thin;scrollbar-color:#8ba895 transparent;
+  }
+  #proposta .proposal-pillars article{
+    flex:0 0 min(76vw,295px);min-width:0;max-width:295px;padding:19px 19px 18px;
+    scroll-snap-align:start; border-radius:16px;box-shadow:0 6px 17px #0c2b110b;
+  }
+  #proposta .proposal-pillars h3{font-size:19px;margin:8px 0 7px;line-height:1.2}
+  #proposta .proposal-pillars p{font-size:13px;line-height:1.5;margin:0}
+  #proposta .proposal-pillars article>span{font-size:10px}
+
+  /* História com fotografia maior e corte editorial somente no celular. */
+  #historia {background:#e9efe9;padding-top:43px;padding-bottom:42px}
+  #historia .section-head h2 {max-width:16ch;font-size:clamp(31px,8.6vw,41px);line-height:1.1;margin-bottom:0}
+  #historia .story{display:flex;flex-direction:column;gap:0}
+  #historia .story-photo{max-width:none;width:100%;margin:0 0 18px;overflow:hidden;border-radius:20px;background:#c8d8ca;box-shadow:0 12px 27px #0d241a1c}
+  #historia .story-photo img {
+    display:block;width:100%;height:clamp(250px,74vw,340px);max-height:none;
+    object-fit:cover;object-position:center 22%;border-radius:0;background:#c8d8ca;box-shadow:none;
+  }
+  #historia .story-content {width:100%}
+  #historia .story-mobile-lead {display:block;font-size:15px;line-height:1.62;color:#31493a;margin:0 0 15px}
+  #historia .story-extra{display:none}
+  #historia.story-expanded .story-extra{display:block;padding:17px 0 0}
+  #historia .story-extra p {font-size:14px;line-height:1.65;margin:0 0 13px}
+  #historia .story-extra .timeline {display:flex;gap:8px;margin:17px 0 4px;overflow-x:auto;padding:0 0 7px;scroll-snap-type:x mandatory}
+  #historia .story-extra .timeline span{flex:0 0 158px;min-height:0;padding:12px 11px;scroll-snap-align:start;border-radius:11px}
+  #historia .story-extra .timeline b{font-size:13px}
+  #historia .story-extra .timeline i{font-size:11.5px}
+  .mobile-control{
+    display:inline-flex;align-items:center;justify-content:space-between;gap:16px;
+    width:100%;min-height:45px;padding:11px 15px;cursor:pointer;
+    font:700 13.5px/1.35 Inter,system-ui,sans-serif;border:1px solid #91b69d;
+    background:#f8fcf8;color:#174c2b;border-radius:12px;text-align:left;
+  }
+  .mobile-control span{font-size:20px;line-height:1;font-weight:400}
+
+  /* Galeria original preservada. */
+
+  /* Vídeos menores deslizam horizontalmente, o destaque segue grande. */
+  #acoes{padding-top:44px;padding-bottom:43px}
+  #acoes .video-layout{gap:16px}
+  #acoes .video-feature{border-radius:17px}
+  #acoes .video-feature .video-copy{padding:15px 16px 18px}
+  #acoes .video-feature .video-copy h3{font-size:20px;margin:7px 0}
+  #acoes .video-feature .video-copy p:not(.video-source){font-size:13px;line-height:1.5;margin-bottom:4px}
+  #acoes .video-stack{
+    display:flex;flex-direction:row;flex-wrap:nowrap;gap:12px;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;
+    margin:0 -18px;padding:3px 18px 14px; scrollbar-width:thin;
+  }
+  #acoes .video-item {flex:0 0 min(82vw,335px);max-width:335px;scroll-snap-align:start;border-radius:16px}
+  #acoes .video-item>div:last-child {padding:14px 15px 17px}
+  #acoes .video-item h3 {font-size:18px;line-height:1.22;margin-bottom:7px}
+  #acoes .video-item p:not(.video-source){font-size:13px;line-height:1.45}
+  #acoes .video-source{margin-top:9px!important}
+
+  /* Duas reportagens na visão inicial; o restante fica disponível a um toque. */
+  #noticias{padding-top:43px;padding-bottom:43px}
+  #noticias .section-head h2{font-size:clamp(29px,8vw,37px)}
+  #noticias .section-head p{font-size:13.5px;line-height:1.55;margin-bottom:0}
+  #noticias .news-grid{gap:10px}
+  #noticias .news-grid article{padding:17px 18px 19px;min-height:0;border-radius:16px}
+  #noticias .news-grid h3{font-size:18px;margin:7px 0}
+  #noticias .news-grid p{font-size:13px;line-height:1.5;margin-bottom:10px}
+  #noticias .news-grid article:nth-child(n+3){display:none}
+  #noticias.news-expanded .news-grid article{display:flex}
+  #noticias .news-toggle{margin-top:14px}
+
+  /* Próximos passos: faixa curta em vez de mais uma seção gigante. */
+  #projetos{padding-top:28px;padding-bottom:28px;background:#e1ece2}
+  #projetos .projects-copy{display:grid;grid-template-columns:76px minmax(0,1fr);gap:15px;align-items:center}
+  #projetos .projects-copy>img{width:76px!important;height:76px!important;max-height:76px;border-radius:0}
+  #projetos .projects-copy small{font-size:10px}
+  #projetos .projects-copy h2{font-size:22px;line-height:1.12;margin:7px 0 6px}
+  #projetos .projects-copy p{font-size:12.5px;line-height:1.45;margin:0}
+
+  /* Formulário de doações: espaçamento economizado sem sacrificar interação. */
+  #doacoes {padding-top:45px;padding-bottom:46px}
+}
+@media (max-width:380px){
+  #inicio.hero {height:clamp(550px,calc(100svh - 64px),700px);padding-inline:19px}
+  #inicio .hero-copy h1{font-size:37px}
+  #proposta .proposal-pillars{margin-inline:-16px;padding-inline:16px}
+  #acoes .video-stack{margin-inline:-16px;padding-inline:16px}
+}

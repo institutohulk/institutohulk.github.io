@@ -122,3 +122,29 @@ videos.forEach(video=>video.addEventListener('play',()=>videos.filter(v=>v!==vid
     if (document.hidden && activeFrame) tellPlayer(activeFrame, 'pauseVideo');
   });
 })();
+
+// Mobile: expansão opcional da história e das reportagens.
+(() => {
+  const storyButton = document.getElementById('story-toggle');
+  const storySection = document.getElementById('historia');
+  const newsButton = document.getElementById('news-toggle');
+  const newsSection = document.getElementById('noticias');
+  if (storyButton && storySection) {
+    storyButton.addEventListener('click', () => {
+      const expanded = storySection.classList.toggle('story-expanded');
+      storyButton.setAttribute('aria-expanded', String(expanded));
+      storyButton.innerHTML = expanded
+        ? 'Mostrar menos <span aria-hidden="true">−</span>'
+        : 'Conheça a trajetória completa <span aria-hidden="true">+</span>';
+    });
+  }
+  if (newsButton && newsSection) {
+    newsButton.addEventListener('click', () => {
+      const expanded = newsSection.classList.toggle('news-expanded');
+      newsButton.setAttribute('aria-expanded', String(expanded));
+      newsButton.innerHTML = expanded
+        ? 'Mostrar menos reportagens <span aria-hidden="true">−</span>'
+        : 'Ver todas as 6 reportagens <span aria-hidden="true">+</span>';
+    });
+  }
+})();
