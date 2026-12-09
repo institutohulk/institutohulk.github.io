@@ -127,8 +127,6 @@ videos.forEach(video=>video.addEventListener('play',()=>videos.filter(v=>v!==vid
 (() => {
   const storyButton = document.getElementById('story-toggle');
   const storySection = document.getElementById('historia');
-  const newsButton = document.getElementById('news-toggle');
-  const newsSection = document.getElementById('noticias');
   if (storyButton && storySection) {
     storyButton.addEventListener('click', () => {
       const expanded = storySection.classList.toggle('story-expanded');
@@ -138,13 +136,57 @@ videos.forEach(video=>video.addEventListener('play',()=>videos.filter(v=>v!==vid
         : 'Conheça a trajetória completa <span aria-hidden="true">+</span>';
     });
   }
-  if (newsButton && newsSection) {
-    newsButton.addEventListener('click', () => {
-      const expanded = newsSection.classList.toggle('news-expanded');
-      newsButton.setAttribute('aria-expanded', String(expanded));
-      newsButton.innerHTML = expanded
-        ? 'Mostrar menos reportagens <span aria-hidden="true">−</span>'
-        : 'Ver todas as 6 reportagens <span aria-hidden="true">+</span>';
-    });
+})();
+
+
+// Mobile V5.8: setas e contador dos carrosséis de vídeos e notícias.
+(() => {
+  const setups = [
+    { id:'videos-rail', selector:'.video-feature, .video-item' },
+    { id:'news-list', selector:'article' }
+  ];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const { id, selector } of setups) {
+    const rail = document.getElementById(id);
+    const toolbar = document.querySelector(`.swipe-toolbar[data-controls-for="${id}"]`);
+    if (!rail || !toolbar) continue;
+    const cards = [...rail.querySelectorAll(selector)];
+    const prev = toolbar.querySelector('[data-swipe="-1"]');
+    const next = toolbar.querySelector('[data-swipe="1"]');
+    const counter = toolbar.querySelector('[data-swipe-count]');
+    if (!cards.length || !prev || !next || !counter) continue;
+
+    const currentIndex = () => {
+      const left = rail.getBoundingClientRect().left + parseFloat(getComputedStyle(rail).paddingLeft || '0');
+      let chosen = 0, nearest = Infinity;
+      cards.forEach((card, i) => {
+        const distance = Math.abs(card.getBoundingClientRect().left - left);
+        if (distance < nearest) { nearest = distance; chosen = i; }
+      });
+      return chosen;
+    };
+    const update = () => {
+      const i = currentIndex();
+      counter.textContent = `${i + 1}/${cards.length}`;
+      prev.disabled = i === 0;
+      next.disabled = i === cards.length - 1;
+    };
+    const go = (direction) => {
+      const target = cards[Math.max(0, Math.min(cards.length - 1, currentIndex() + direction))];
+      if (!target) return;
+      const delta = target.getBoundingClientRect().left - rail.getBoundingClientRect().left
+        - parseFloat(getComputedStyle(rail).paddingLeft || '0');
+      rail.scrollBy({left:delta,behavior:reduceMotion?'instant':'smooth'});
+    };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    let scheduled = false;
+    rail.addEventListener('scroll', () => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {scheduled = false;update()});
+    },{passive:true});
+    addEventListener('resize', update);
+    update();
   }
 })();

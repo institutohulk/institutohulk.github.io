@@ -99,7 +99,15 @@
 <small>03 / AÇÕES SOCIAIS EM VÍDEO</small>
 <h2>A solidariedade em movimento</h2>
 </div>
-<div class="video-layout">
+<div class="swipe-toolbar" data-controls-for="videos-rail">
+  <span class="swipe-help">4 vídeos · deslize para o lado</span>
+  <div class="swipe-actions">
+    <button type="button" data-swipe="-1" aria-label="Vídeo anterior">‹</button>
+    <span data-swipe-count aria-live="polite">1/4</span>
+    <button type="button" data-swipe="1" aria-label="Próximo vídeo">›</button>
+  </div>
+</div>
+<div class="video-layout" id="videos-rail" role="region" aria-label="Vídeos de ações sociais; deslize para ver os quatro" tabindex="0">
 <article class="video-feature reveal">
 <div class="video-frame video-frame--youtube" data-youtube="AnNMUWvWHkk">
 <iframe class="video-embed" title="Jogo beneficente em Campina Grande" loading="lazy" src="https://www.youtube.com/embed/AnNMUWvWHkk?autoplay=0&amp;playsinline=1&amp;controls=1&amp;rel=0&amp;enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -155,10 +163,18 @@
 <section id="noticias">
 <div class="section-head compact">
 <small>04 / REPORTAGENS E REGISTROS</small>
-<h2>Uma trajetória solidária documentada pela imprensa</h2>
+<h2><span class="news-title-desktop">Uma trajetória solidária documentada pela imprensa</span><span class="news-title-mobile">Solidariedade na imprensa</span></h2>
 <p>Algumas iniciativas de apoio a comunidades e famílias foram registradas pela imprensa. Reunimos aqui essas reportagens para que você possa conhecer cada história.</p>
 </div>
-<div class="news-grid" id="news-list">
+<div class="swipe-toolbar" data-controls-for="news-list">
+  <span class="swipe-help">6 reportagens · deslize para o lado</span>
+  <div class="swipe-actions">
+    <button type="button" data-swipe="-1" aria-label="Reportagem anterior">‹</button>
+    <span data-swipe-count aria-live="polite">1/6</span>
+    <button type="button" data-swipe="1" aria-label="Próxima reportagem">›</button>
+  </div>
+</div>
+<div class="news-grid" id="news-list" role="region" aria-label="Seis reportagens sobre ações sociais; deslize para ver todas" tabindex="0">
 <article>
 <small>2026 • ge</small>
 <h3>Hulk Run: corrida solidária em Belo Horizonte</h3>
@@ -196,7 +212,7 @@
 <a href="https://www.youtube.com/watch?v=zLH-2xB-se0" rel="noopener noreferrer" target="_blank">Ver registro ↗</a>
 </article>
 </div>
-<button class="news-toggle mobile-control" id="news-toggle" type="button" aria-expanded="false" aria-controls="news-list">Ver todas as 6 reportagens <span aria-hidden="true">+</span></button>
+<a class="news-donate-link" href="#doacoes">Ir para a área de doações <span aria-hidden="true">↗</span></a>
 </section>
 <section id="projetos">
 <div class="projects-copy">

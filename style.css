@@ -636,3 +636,126 @@ header{z-index:100}
   #proposta .proposal-pillars{margin-inline:-16px;padding-inline:16px}
   #acoes .video-stack{margin-inline:-16px;padding-inline:16px}
 }
+
+
+/* ===== INSTITUTO HULK V5.8 | CARROSSEIS PARA CELULAR ===== */
+/* Desktop preservado: faixa de ferramentas aparece apenas em telas pequenas. */
+.swipe-toolbar,.news-title-mobile,.news-donate-link {display:none}
+
+@media (max-width:767px) {
+  /* Uma única linha discreta de navegação antes de cada carrossel. */
+  .swipe-toolbar {
+    display:flex;align-items:center;justify-content:space-between;
+    gap:8px;min-width:0;margin:0 0 11px;
+    color:#d5eadb;font-size:12px;line-height:1.3;
+  }
+  .swipe-help {font-weight:650;letter-spacing:.01em}
+  .swipe-actions {display:flex;align-items:center;gap:7px;flex:none}
+  .swipe-actions button {
+    display:grid;place-items:center;cursor:pointer;
+    width:36px;height:36px;border:1px solid currentColor;border-radius:50%;
+    background:transparent;color:inherit;font-size:24px;line-height:1;
+    touch-action:manipulation;
+  }
+  .swipe-actions button:disabled {opacity:.32;cursor:default}
+  .swipe-actions [data-swipe-count] {font-size:11px;min-width:27px;text-align:center;font-variant-numeric:tabular-nums}
+
+  /* Os 4 vídeos, inclusive o destaque, ficam na MESMA faixa horizontal. */
+  #acoes {padding-top:32px;padding-bottom:33px}
+  #acoes .section-head {margin-bottom:14px}
+  #acoes .video-layout {
+    display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;
+    gap:12px;max-width:none;min-width:0;
+    overflow-x:auto;overflow-y:hidden;
+    margin:0 -18px;padding:3px 18px 14px;
+    scroll-snap-type:x mandatory;scroll-padding-inline:18px;
+    overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;scrollbar-color:#587766 transparent;
+  }
+  /* Remove somente a caixa intermediária, permitindo deslizar entre os 4 artigos. */
+  #acoes .video-stack {display:contents}
+  #acoes .video-feature,
+  #acoes .video-item {
+    flex:0 0 min(82vw,340px);width:min(82vw,340px);max-width:340px;
+    min-width:0;min-height:0;display:flex;flex-direction:column;
+    align-items:stretch;justify-content:flex-start;
+    gap:0;margin:0;padding:0;border-radius:18px;overflow:hidden;
+    scroll-snap-align:start;scroll-snap-stop:normal;
+  }
+  #acoes .video-frame,
+  #acoes .video-feature .video-frame,
+  #acoes .video-item .video-frame {
+    flex:none;display:block;width:100%;height:auto;aspect-ratio:16 / 9;
+    border:0;border-radius:0;overflow:hidden;
+  }
+  #acoes .video-frame iframe,
+  #acoes .video-frame .video-embed {width:100%;height:100%;display:block}
+  #acoes .video-feature .video-copy,
+  #acoes .video-item > div:last-child {
+    flex:1;display:flex;flex-direction:column;
+    gap:0;min-width:0;padding:13px 15px 15px;
+  }
+  #acoes .video-feature .video-copy small {font-size:9px;letter-spacing:.12em;margin-bottom:5px}
+  #acoes .video-feature .video-copy h3,
+  #acoes .video-item h3 {
+    font-size:17px;line-height:1.22;letter-spacing:-.015em;
+    margin:0 0 7px;min-height:0;
+  }
+  #acoes .video-feature .video-copy p:not(.video-source),
+  #acoes .video-item p:not(.video-source) {
+    font-size:12.5px;line-height:1.4;margin:0;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+    line-clamp:2;overflow:hidden;
+  }
+  #acoes .video-source {margin:auto 0 0!important;padding-top:10px;font-size:12px!important;line-height:1.3}
+
+  /* 6 notícias sempre disponíveis para deslizar: nunca mais empilhadas. */
+  #noticias {padding-top:32px;padding-bottom:33px}
+  #noticias .section-head {margin-bottom:14px}
+  #noticias .section-head>p {display:none}
+  #noticias .section-head h2 {font-size:clamp(27px,7vw,32px);margin:3px 0 0;line-height:1.12}
+  #noticias .news-title-desktop {display:none}
+  #noticias .news-title-mobile {display:inline}
+  #noticias .swipe-toolbar {color:#345b43}
+  #noticias .news-grid {
+    display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;
+    gap:12px;max-width:none;min-width:0;
+    margin:0 -18px;padding:3px 18px 12px;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;scroll-padding-inline:18px;
+    overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;scrollbar-color:#90aa93 transparent;
+  }
+  #noticias .news-grid article,
+  #noticias .news-grid article:nth-child(n+3) {
+    display:flex;flex-direction:column;
+    flex:0 0 min(80vw,330px);width:min(80vw,330px);max-width:330px;
+    min-width:0;min-height:226px;height:auto;margin:0;
+    padding:18px;border-radius:17px;
+    scroll-snap-align:start;scroll-snap-stop:normal;
+  }
+  #noticias .news-grid article small {font-size:10px;line-height:1.4}
+  #noticias .news-grid article h3 {
+    font-size:18px;line-height:1.24;margin:8px 0 8px;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;
+    line-clamp:3;overflow:hidden;
+  }
+  #noticias .news-grid article p {
+    font-size:12.5px;line-height:1.47;margin:0 0 12px;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;
+    line-clamp:3;overflow:hidden;flex:0 1 auto;
+  }
+  #noticias .news-grid article a {font-size:13px;margin-top:auto}
+  #noticias .news-donate-link {
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:13px;min-height:44px;padding:10px 14px;
+    background:#1b5c38;color:#fff;border-radius:12px;
+    font-weight:800;font-size:13px;line-height:1.35;
+  }
+  #noticias .news-donate-link span {font-size:20px;font-weight:400}
+}
+@media (max-width:380px) {
+  #acoes .video-layout,#noticias .news-grid {margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+  #acoes .video-feature,#acoes .video-item {flex-basis:84vw;width:84vw}
+  #noticias .news-grid article {flex-basis:82vw;width:82vw}
+}
