@@ -73,3 +73,52 @@ videos.forEach(video=>video.addEventListener('play',()=>videos.filter(v=>v!==vid
   });
   viewer.addEventListener('close',()=>{photo.removeAttribute('src')});
 })();
+
+
+// Players do YouTube possuem src diretamente no HTML, funcionando mesmo sem este script.
+// Tentamos autoplay silenciado ao aparecerem. Se o navegador bloquear, o usuário dá play normalmente.
+(() => {
+  const frames = [...document.querySelectorAll('.video-frame--youtube')];
+  if (!frames.length || !('IntersectionObserver' in window)) return;
+
+  let activeFrame = null;
+  const tellPlayer = (frame, command) => {
+    const iframe = frame && frame.querySelector('iframe.video-embed');
+    if (!iframe || !iframe.contentWindow) return;
+    iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:command,args:[]}), 'https://www.youtube.com');
+  };
+
+  const observer = new IntersectionObserver(entries => {
+    if (document.hidden) return;
+    const candidate = entries
+      .filter(entry => entry.isIntersecting && entry.intersectionRatio >= .70)
+      .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!candidate) {
+      if (activeFrame && !frames.some(f => {
+        const r = f.getBoundingClientRect();
+        return f === activeFrame && r.top < innerHeight * .80 && r.bottom > innerHeight * .20;
+      })) {
+        tellPlayer(activeFrame, 'pauseVideo');
+        activeFrame = null;
+      }
+      return;
+    }
+    const frame = candidate.target;
+    if (activeFrame && activeFrame !== frame) tellPlayer(activeFrame, 'pauseVideo');
+    activeFrame = frame;
+    if (frame.dataset.autoplayAttempted === '1') return;
+    frame.dataset.autoplayAttempted = '1';
+    const iframe = frame.querySelector('iframe.video-embed');
+    if (!iframe) return;
+    const url = new URL(iframe.getAttribute('src'), location.href);
+    url.searchParams.set('autoplay','1');
+    url.searchParams.set('mute','1');
+    url.searchParams.set('playsinline','1');
+    iframe.src = url.toString();
+  }, { threshold: [0, .7, 1] });
+
+  frames.forEach(f => observer.observe(f));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && activeFrame) tellPlayer(activeFrame, 'pauseVideo');
+  });
+})();

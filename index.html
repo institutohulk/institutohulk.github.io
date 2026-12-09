@@ -96,35 +96,52 @@
 </div>
 <div class="video-layout">
 <article class="video-feature reveal">
-<div class="video-frame">
-<video controls="" muted="" playsinline="" poster="media/poster2.jpg" preload="metadata" src="media/video2.mp4"></video>
+<div class="video-frame video-frame--youtube" data-youtube="AnNMUWvWHkk">
+<iframe class="video-embed" title="Jogo beneficente em Campina Grande" loading="lazy" src="https://www.youtube.com/embed/AnNMUWvWHkk?autoplay=0&amp;playsinline=1&amp;controls=1&amp;rel=0&amp;enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 </div>
 <div class="video-copy">
 <small>DESTAQUE</small>
 <h3>Jogo beneficente em Campina Grande</h3>
 <p>Um encontro que reuniu esporte e solidariedade em Campina Grande, cidade onde Hulk começou sua história.</p>
+<p class="video-source"><a href="https://youtu.be/AnNMUWvWHkk" target="_blank" rel="noopener noreferrer">Abrir vídeo original no YouTube ↗</a></p>
 </div>
 </article>
 <div class="video-stack">
 <article class="video-item reveal">
-<div class="video-frame"><video controls="" muted="" playsinline="" poster="media/poster1.jpg" preload="metadata" src="media/video1.mp4"></video></div>
+<div class="video-frame video-frame--facebook">
+<a class="video-facebook-link" href="https://www.facebook.com/watch/?v=7576446352403819" target="_blank" rel="noopener noreferrer" aria-label="Assistir vídeo Encontros humanos além do campo no Facebook (abre nova aba)">
+<img src="media/poster1.jpg" loading="lazy" alt="Capa do vídeo Encontros humanos além do campo" />
+<span class="video-facebook-play" aria-hidden="true">▶</span>
+<span class="video-facebook-label">Assistir no Facebook</span>
+</a>
+</div>
 <div>
 <h3>Encontros humanos além do campo</h3>
 <p>Momentos com crianças e famílias que mostram a importância da atenção e do encontro.</p>
+<p class="video-source"><a href="https://www.facebook.com/watch/?v=7576446352403819" target="_blank" rel="noopener noreferrer">Assistir no Facebook, caso o player não abra ↗</a></p>
 </div>
 </article>
 <article class="video-item reveal">
-<div class="video-frame"><video controls="" muted="" playsinline="" poster="media/poster3.jpg" preload="metadata" src="media/video3.mp4"></video></div>
+<div class="video-frame video-frame--youtube" data-youtube="CEMFANs9bwM">
+<iframe class="video-embed" title="Distribuição de marmitas e agasalhos em Belo Horizonte" loading="lazy" src="https://www.youtube.com/embed/CEMFANs9bwM?autoplay=0&amp;playsinline=1&amp;controls=1&amp;rel=0&amp;enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+</div>
 <div>
 <h3>Distribuição de marmitas e agasalhos em BH</h3>
 <p>Ação social com entrega de refeições, cobertores e itens de apoio a moradores em situação de rua.</p>
+<p class="video-source"><a href="https://youtu.be/CEMFANs9bwM" target="_blank" rel="noopener noreferrer">Abrir vídeo original no YouTube ↗</a></p>
 </div>
 </article>
 <article class="video-item reveal">
-<div class="video-frame"><video controls="" muted="" playsinline="" poster="media/poster4.jpg" preload="metadata" src="media/video4.mp4"></video></div>
+<div class="video-frame video-frame--youtube" data-youtube="Tll6vuxUn3o">
+<iframe class="video-embed" title="Apoio às vítimas no Rio Grande do Sul" loading="lazy" src="https://www.youtube.com/embed/Tll6vuxUn3o?autoplay=0&amp;playsinline=1&amp;controls=1&amp;rel=0&amp;enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+</div>
 <div>
 <h3>Apoio às vítimas no Rio Grande do Sul</h3>
 <p>Depoimento sobre a importância de ajudar em momentos de emergência e calamidade.</p>
+<p class="video-source"><a href="https://youtu.be/Tll6vuxUn3o" target="_blank" rel="noopener noreferrer">Abrir vídeo original no YouTube ↗</a></p>
 </div>
 </article>
 </div>
@@ -213,13 +230,6 @@
 <label><input name="frequencia" type="radio" value="mensal"/><span>Todo mês</span></label>
 </div>
 </fieldset>
-<div class="donation-v55__payer" hidden="" id="doacao-pagador-mensal">
-<p>Para ativar uma contribuição mensal, seu banco precisa autorizar o Pix Automático. Informe o nome completo e o CPF do titular para iniciar a solicitação.</p>
-<div class="donation-v55__payer-fields">
-<label for="doacao-nome">Nome completo<input autocomplete="name" id="doacao-nome" maxlength="120" name="nome" placeholder="Como consta no documento"/></label>
-<label for="doacao-cpf">CPF do titular<input autocomplete="off" id="doacao-cpf" inputmode="numeric" maxlength="14" name="cpf" placeholder="000.000.000-00"/></label>
-</div>
-</div>
 <fieldset class="donation-v55__amounts">
 <legend>Qual valor você deseja doar?</legend>
 <div class="donation-v55__amount-grid">
@@ -242,7 +252,15 @@
 <p class="donation-v55__hint" id="doacao-ajuda">A partir de R$ 1,00. Use vírgula para os centavos.</p>
 <p class="donation-v55__error" hidden="" id="doacao-erro" role="alert"></p>
 </div>
-<label class="donation-v55__checkbox"><input id="doacao-anonima" type="checkbox"/><span>Prefiro não ter meu nome divulgado, caso o Instituto publique uma lista de apoiadores.</span></label>
+<div class="donation-v55__payer" id="doacao-identificacao">
+<p id="doacao-identificacao-ajuda">Se quiser, deixe seu nome para identificação da contribuição. Na doação única, esse campo é opcional.</p>
+<div class="donation-v55__payer-fields" id="doacao-identificacao-campos">
+<label for="doacao-nome"><span id="doacao-nome-label">Seu nome (opcional)</span><input autocomplete="name" id="doacao-nome" maxlength="120" name="nome" placeholder="Como prefere ser identificado"/></label>
+<label for="doacao-cpf" hidden="" id="doacao-cpf-container">CPF do titular<input autocomplete="off" id="doacao-cpf" inputmode="numeric" maxlength="14" name="cpf" placeholder="000.000.000-00"/></label>
+</div>
+<p class="donation-v55__identity-note">Informar o nome não autoriza sua divulgação pública.</p>
+</div>
+<label class="donation-v55__checkbox"><input id="doacao-divulgar-nome" type="checkbox"/><span>Autorizo que meu nome apareça em uma eventual lista pública de apoiadores.</span></label>
 </form>
 <aside aria-live="polite" class="donation-v55__summary">
 <div class="donation-v55__summary-head">

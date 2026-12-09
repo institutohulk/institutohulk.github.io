@@ -211,3 +211,26 @@ header{z-index:100}
 /* Proporção exata do logotipo em seção 05 */
 #projetos .projects-copy > img{width:180px!important;height:180px!important;max-width:100%;max-height:180px;object-fit:contain;aspect-ratio:1/1}
 @media(max-width:760px){#projetos .projects-copy > img{width:145px!important;height:145px!important}}
+
+/* V5.5: vídeos incorporados por links externos, sem MP4 no repositório. */
+.video-frame .video-embed{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+.video-frame .video-poster{position:absolute;inset:0;width:100%;height:100%;padding:0;display:flex;align-items:center;justify-content:center;border:0;background:#000;cursor:pointer;z-index:2;overflow:hidden}
+.video-frame .video-poster[hidden]{display:none}
+.video-frame .video-poster img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.9}
+.video-frame .video-poster::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.28),transparent 68%)}
+.video-frame .video-play{position:relative;z-index:1;display:grid;place-items:center;background:rgba(10,24,16,.8);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:100px;width:62px;height:62px;font-size:25px;line-height:1;padding-left:4px;transition:transform .2s,background .2s}
+.video-frame .video-poster:hover .video-play,.video-frame .video-poster:focus-visible .video-play{transform:scale(1.09);background:#1c8f52}
+.video-frame .video-poster:focus-visible{outline:3px solid #b8ffcf;outline-offset:-3px}
+.video-item .video-play{width:46px;height:46px;font-size:18px}
+.video-source{margin-top:12px!important;font-size:13px!important}
+.video-source a{color:#a9eec6;text-decoration:underline;text-underline-offset:3px}
+.video-source a:hover{color:#fff}
+
+/* Vídeo do Facebook: capa clicável; evita iframe bloqueado pela plataforma. */
+.video-frame .video-facebook-link{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;text-decoration:none;color:#fff;background:#101c14}
+.video-frame .video-facebook-link img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
+.video-frame .video-facebook-link:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent 62%)}
+.video-frame .video-facebook-play{position:relative;z-index:1;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:rgba(9,52,26,.87);border:1px solid rgba(255,255,255,.7);font-size:24px;padding-left:4px}
+.video-frame .video-facebook-label{position:absolute;z-index:1;bottom:12px;left:8px;right:8px;text-align:center;font-size:13px;font-weight:700;text-shadow:0 2px 6px #000}
+.video-frame .video-facebook-link:hover .video-facebook-play{background:#1b9657}
+.video-frame .video-facebook-link:focus-visible{outline:3px solid #b8ffcf;outline-offset:-3px}
