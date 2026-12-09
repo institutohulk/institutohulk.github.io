@@ -89,3 +89,56 @@
 @media(max-width:620px){#doacoes .donation-v55__payer-fields{grid-template-columns:1fr}#doacoes .donation-v55__payment{grid-template-columns:1fr}#doacoes .donation-v55__payment #doacao-qr{justify-self:center}}
 /* O atributo hidden precisa prevalecer sobre layouts flex/grid da seção. */
 #doacoes [hidden] {display:none!important}
+
+/* Identificação do apoiador — versão nome opcional */
+#doacoes .donation-v55__payer-fields--single {grid-template-columns:minmax(0,1fr)}
+#doacoes .donation-v55__identity-note {margin:.85rem 0 0;color:#4a6553;font:.83rem/1.5 system-ui,sans-serif}
+#doacoes .donation-v55__checkbox input:disabled {opacity:.5;cursor:not-allowed}
+#doacoes .donation-v55__checkbox:has(input:disabled){opacity:.8}
+
+/* Instituto Hulk — formulário de doações adaptado para celulares. */
+@media (max-width: 767px) {
+  #doacoes.donation-v55 { padding: 50px 16px 56px; }
+  #doacoes .donation-v55__heading { display: block; margin-bottom: 22px; }
+  #doacoes .donation-v55__heading h2 { font-size: clamp(30px,8.5vw,39px);
+       line-height:1.15; letter-spacing:-.025em; margin:10px 0 12px; }
+  #doacoes .donation-v55__heading p { font-size: 15.5px; line-height: 1.65; }
+  #doacoes .donation-v55__layout { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  #doacoes .donation-v55__form, #doacoes .donation-v55__summary {
+       min-width:0; padding: 19px 17px; border-radius: 18px; }
+  #doacoes .donation-v55__form-intro, #doacoes .donation-v55__summary-head {
+       gap: 10px; margin-bottom: 21px; }
+  #doacoes .donation-v55__step-number { width: 37px; height: 37px;
+       flex-basis: 37px; border-radius: 11px; }
+  #doacoes .donation-v55__form-intro h3, #doacoes .donation-v55__summary-head h3 {
+       font-size: 19px; line-height: 1.3; }
+  #doacoes .donation-v55__form-intro p { font-size: 13px; }
+  #doacoes .donation-v55__segmented { gap: 8px; }
+  #doacoes .donation-v55__segmented span { min-height: 52px; padding: 10px 6px; font-size: 14px; }
+  #doacoes .donation-v55__amount-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  #doacoes .donation-v55__amount-grid label span { min-height: 60px;
+       font-size: 19px; border-radius: 12px; }
+  #doacoes .donation-v55__custom { padding: 14px; border-radius: 14px; }
+  #doacoes .donation-v55__custom>label { font-size: 14.5px; }
+  #doacoes .donation-v55__money input { min-width:0; font-size:16px; }
+  #doacoes .donation-v55__payer { padding: 14px; }
+  #doacoes .donation-v55__payer-fields { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  #doacoes .donation-v55__payer-fields input { font-size:16px; min-height:46px; }
+  #doacoes .donation-v55__checkbox { align-items:flex-start; font-size:13.5px;
+       line-height:1.5; gap: 10px; margin-top:18px; }
+  #doacoes .donation-v55__checkbox input { width: 21px; height:21px; flex-basis:21px; }
+  #doacoes .donation-v55__row { font-size:14px; gap: 12px; margin-top:19px; }
+  #doacoes .donation-v55__row--total { align-items:flex-start; }
+  #doacoes .donation-v55__row--total strong { font-size:clamp(26px,7vw,34px); }
+  #doacoes .donation-v55__submit { min-height:52px; padding:13px 14px;
+       font-size:14.5px; line-height:1.35; }
+  #doacoes .donation-v55__security { padding-top:16px; margin-top:18px; }
+  #doacoes .donation-v55__payment { padding: 17px; border-radius: 16px; }
+  #doacoes .donation-v55__copy textarea { font-size:13px; }
+}
+@media (max-width: 350px) {
+  #doacoes.donation-v55 { padding-inline: 12px; }
+  #doacoes .donation-v55__form, #doacoes .donation-v55__summary { padding-inline:14px; }
+  #doacoes .donation-v55__segmented span { font-size:13px; }
+  #doacoes .donation-v55__amount-grid label span { font-size:17px; }
+}
