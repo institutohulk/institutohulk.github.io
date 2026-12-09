@@ -2,6 +2,7 @@
 
 <html lang="pt-BR">
 <head>
+<script>document.documentElement.classList.add("js-enabled");</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Instituto Hulk — Esporte, cuidado e solidariedade</title>
@@ -29,6 +30,10 @@
 <div class="hero-actions">
 <a class="cta" href="#proposta">Conheça a proposta</a>
 <a class="ghost" href="#acoes">Veja nossas ações</a>
+</div>
+<div class="mobile-quick-actions">
+  <a class="mobile-donate-now" href="#doacoes">Quero contribuir <span aria-hidden="true">↗</span></a>
+  <button class="mobile-open-stories" data-open-more type="button">Conhecer as ações <span aria-hidden="true">›</span></button>
 </div>
 </div>
 <div class="hero-media">
@@ -100,7 +105,7 @@
 <h2>A solidariedade em movimento</h2>
 </div>
 <div class="swipe-toolbar" data-controls-for="videos-rail">
-  <span class="swipe-help">4 vídeos · deslize para o lado</span>
+  <span class="swipe-help">4 vídeos · um por vez</span>
   <div class="swipe-actions">
     <button type="button" data-swipe="-1" aria-label="Vídeo anterior">‹</button>
     <span data-swipe-count aria-live="polite">1/4</span>
@@ -167,7 +172,7 @@
 <p>Algumas iniciativas de apoio a comunidades e famílias foram registradas pela imprensa. Reunimos aqui essas reportagens para que você possa conhecer cada história.</p>
 </div>
 <div class="swipe-toolbar" data-controls-for="news-list">
-  <span class="swipe-help">6 reportagens · deslize para o lado</span>
+  <span class="swipe-help">6 reportagens · uma por vez</span>
   <div class="swipe-actions">
     <button type="button" data-swipe="-1" aria-label="Reportagem anterior">‹</button>
     <span data-swipe-count aria-live="polite">1/6</span>
@@ -315,7 +320,13 @@
 </div>
 <p class="donation-v55__payment-note">Não realize uma segunda doação até confirmar o status da primeira. O pagamento só será considerado concluído após a confirmação.</p>
 </div>
-</section></main>
+</section>
+<div class="mobile-more-card" id="mobile-more-card">
+  <div><small>CONHEÇA MAIS</small><h2>Histórias, fotos e ações do Instituto</h2>
+  <p>Quer conhecer melhor o projeto? Explore a trajetória, a galeria de fotos, os vídeos e as reportagens.</p></div>
+  <button type="button" class="mobile-more-toggle" id="mobile-more-toggle" aria-expanded="false" aria-controls="proposta historia galeria acoes noticias projetos">Ver conteúdo completo <span aria-hidden="true">+</span></button>
+</div>
+</main>
 <footer>Instituto Hulk · Esporte, cuidado e solidariedade. As informações sobre campanhas e projetos serão divulgadas nos canais institucionais.</footer>
 <button aria-label="Voltar ao topo" hidden="" id="top">↑</button>
 

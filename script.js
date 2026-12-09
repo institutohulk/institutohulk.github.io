@@ -139,54 +139,100 @@ videos.forEach(video=>video.addEventListener('play',()=>videos.filter(v=>v!==vid
 })();
 
 
-// Mobile V5.8: setas e contador dos carrosséis de vídeos e notícias.
-(() => {
-  const setups = [
-    { id:'videos-rail', selector:'.video-feature, .video-item' },
-    { id:'news-list', selector:'article' }
-  ];
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  for (const { id, selector } of setups) {
-    const rail = document.getElementById(id);
-    const toolbar = document.querySelector(`.swipe-toolbar[data-controls-for="${id}"]`);
-    if (!rail || !toolbar) continue;
-    const cards = [...rail.querySelectorAll(selector)];
-    const prev = toolbar.querySelector('[data-swipe="-1"]');
-    const next = toolbar.querySelector('[data-swipe="1"]');
-    const counter = toolbar.querySelector('[data-swipe-count]');
-    if (!cards.length || !prev || !next || !counter) continue;
 
-    const currentIndex = () => {
-      const left = rail.getBoundingClientRect().left + parseFloat(getComputedStyle(rail).paddingLeft || '0');
-      let chosen = 0, nearest = Infinity;
-      cards.forEach((card, i) => {
-        const distance = Math.abs(card.getBoundingClientRect().left - left);
-        if (distance < nearest) { nearest = distance; chosen = i; }
+// V5.9: no celular, mostra primeiro a apresentação e a doação;
+// o conteúdo complementar aparece somente por escolha do visitante.
+(() => {
+  const main=document.getElementById('conteudo');
+  const hero=document.getElementById('inicio');
+  const donations=document.getElementById('doacoes');
+  const more=document.getElementById('mobile-more-card');
+  const toggle=document.getElementById('mobile-more-toggle');
+  const mobile=matchMedia('(max-width:767px)');
+  if(!main||!hero||!donations||!more||!toggle)return;
+  let expanded=false;
+  const sync=()=>{
+    if(mobile.matches){
+      hero.insertAdjacentElement('afterend',donations);
+      donations.insertAdjacentElement('afterend',more);
+      document.documentElement.classList.toggle('mobile-more-open',expanded);
+    }else{
+      main.insertBefore(donations,more);
+      document.documentElement.classList.remove('mobile-more-open');
+    }
+    toggle.setAttribute('aria-expanded',String(expanded));
+    toggle.innerHTML=expanded
+      ? 'Recolher conteúdo <span aria-hidden="true">−</span>'
+      : 'Ver conteúdo completo <span aria-hidden="true">+</span>';
+    updateUI();
+  };
+  toggle.addEventListener('click',()=>{
+    expanded=!expanded;
+    sync();
+    if(expanded)document.getElementById('proposta')?.scrollIntoView({behavior:'auto',block:'start'});
+    else more.scrollIntoView({behavior:'auto',block:'start'});
+  });
+  const openFor=(hash)=>{
+    const id=decodeURIComponent(hash.slice(1));
+    if(!mobile.matches||!['proposta','historia','galeria','acoes','noticias','projetos'].includes(id))return;
+    expanded=true;sync();
+  };
+  document.querySelectorAll('a[href^="#"]').forEach(link=>{
+    link.addEventListener('click',()=>openFor(link.getAttribute('href')));
+  });
+  document.querySelectorAll('[data-open-more]').forEach(btn=>{
+    btn.addEventListener('click',()=>{expanded=true;sync();
+      document.getElementById('proposta')?.scrollIntoView({behavior:'auto',block:'start'});
+    });
+  });
+  if(location.hash)openFor(location.hash);
+  mobile.addEventListener('change',sync);
+  sync();
+})();
+
+// Slides móveis de verdade. O desktop continua mostrando o layout completo.
+(() => {
+  const mobile=matchMedia('(max-width:767px)');
+  const configs=[
+    {id:'videos-rail', selector:'.video-feature, .video-item'},
+    {id:'news-list', selector:'article'}
+  ];
+  for(const config of configs){
+    const rail=document.getElementById(config.id);
+    const bar=document.querySelector(`.swipe-toolbar[data-controls-for="${config.id}"]`);
+    if(!rail||!bar)continue;
+    const cards=[...rail.querySelectorAll(config.selector)];
+    const prev=bar.querySelector('[data-swipe="-1"]');
+    const next=bar.querySelector('[data-swipe="1"]');
+    const counter=bar.querySelector('[data-swipe-count]');
+    if(!cards.length||!prev||!next||!counter)continue;
+    let index=0;
+    function show(nextIndex){
+      index=Math.max(0,Math.min(cards.length-1,nextIndex));
+      cards.forEach((card,i)=>{
+        card.classList.toggle('is-mobile-active',i===index);
+        if(mobile.matches && i!==index){
+          const iframe=card.querySelector('iframe.video-embed');
+          if(iframe?.contentWindow) iframe.contentWindow.postMessage(
+            JSON.stringify({event:'command',func:'pauseVideo',args:[]}),
+            'https://www.youtube.com');
+        }
       });
-      return chosen;
-    };
-    const update = () => {
-      const i = currentIndex();
-      counter.textContent = `${i + 1}/${cards.length}`;
-      prev.disabled = i === 0;
-      next.disabled = i === cards.length - 1;
-    };
-    const go = (direction) => {
-      const target = cards[Math.max(0, Math.min(cards.length - 1, currentIndex() + direction))];
-      if (!target) return;
-      const delta = target.getBoundingClientRect().left - rail.getBoundingClientRect().left
-        - parseFloat(getComputedStyle(rail).paddingLeft || '0');
-      rail.scrollBy({left:delta,behavior:reduceMotion?'instant':'smooth'});
-    };
-    prev.addEventListener('click', () => go(-1));
-    next.addEventListener('click', () => go(1));
-    let scheduled = false;
-    rail.addEventListener('scroll', () => {
-      if (scheduled) return;
-      scheduled = true;
-      requestAnimationFrame(() => {scheduled = false;update()});
+      counter.textContent=`${index+1}/${cards.length}`;
+      prev.disabled=!mobile.matches||index===0;
+      next.disabled=!mobile.matches||index===cards.length-1;
+    }
+    prev.addEventListener('click',()=>show(index-1));
+    next.addEventListener('click',()=>show(index+1));
+    let touchX=null;
+    rail.addEventListener('touchstart',e=>{touchX=e.touches[0]?.clientX??null},{passive:true});
+    rail.addEventListener('touchend',e=>{
+      if(!mobile.matches||touchX===null)return;
+      const end=e.changedTouches[0]?.clientX;
+      if(typeof end==='number'&&Math.abs(end-touchX)>55)show(index+(end<touchX?1:-1));
+      touchX=null;
     },{passive:true});
-    addEventListener('resize', update);
-    update();
+    mobile.addEventListener('change',()=>show(index));
+    show(0);
   }
 })();

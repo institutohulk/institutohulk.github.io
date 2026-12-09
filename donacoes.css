@@ -142,3 +142,45 @@
   #doacoes .donation-v55__segmented span { font-size:13px; }
   #doacoes .donation-v55__amount-grid label span { font-size:17px; }
 }
+
+
+/* V5.9 | Doação vem logo após a abertura no celular, com elementos mais compactos. */
+@media(max-width:767px){
+  #doacoes.donation-v55{padding:25px 14px 28px!important;background:#123022!important}
+  #doacoes .donation-v55__heading{margin:0 0 14px!important}
+  #doacoes .donation-v55__heading h2{font-size:clamp(25px,6.8vw,31px)!important;line-height:1.13!important;margin:6px 0 7px!important;max-width:22ch}
+  #doacoes .donation-v55__heading p{font-size:13px!important;line-height:1.48!important;max-width:44ch;margin:0!important}
+  #doacoes .donation-v55__heading small{font-size:10px}
+  #doacoes .donation-v55__layout{gap:0!important}
+  #doacoes .donation-v55__form{padding:15px!important;border-radius:15px 15px 0 0!important}
+  #doacoes .donation-v55__summary{padding:13px 15px 15px!important;border-radius:0 0 15px 15px!important}
+  #doacoes .donation-v55__form-intro{display:none!important}
+  #doacoes .donation-v55__frequency{margin:0 0 12px!important}
+  #doacoes fieldset legend{font-size:13px!important;margin-bottom:6px!important}
+  #doacoes .donation-v55__segmented span{min-height:42px!important;padding:7px 5px!important;font-size:13px!important}
+  #doacoes .donation-v55__amount-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+  #doacoes .donation-v55__amount-grid label span{
+     min-height:49px!important;gap:2px!important;padding:5px 1px!important;
+     border-radius:10px!important;font-size:clamp(13px,3.7vw,17px)!important;
+  }
+  #doacoes .donation-v55__amount-grid label span small{font-size:10px!important}
+  #doacoes .donation-v55__amounts{margin-bottom:11px!important}
+  #doacoes .donation-v55__custom{padding:10px 11px!important;border-radius:11px!important}
+  #doacoes .donation-v55__custom>label{font-size:13px!important;margin-bottom:5px!important}
+  #doacoes .donation-v55__money input{min-height:41px!important;padding:8px!important}
+  #doacoes .donation-v55__hint{font-size:11px!important}
+  #doacoes .donation-v55__payer{margin:11px 0!important;padding:11px!important}
+  #doacoes .donation-v55__payer>p{font-size:12px!important;line-height:1.45!important;margin-bottom:7px!important}
+  #doacoes .donation-v55__identity-note{margin-top:6px!important;font-size:11px!important}
+  #doacoes .donation-v55__checkbox{margin-top:10px!important;font-size:12px!important}
+  #doacoes .donation-v55__summary-head{display:none!important}
+  #doacoes .donation-v55__row{margin-top:7px!important;padding-top:0!important;font-size:12px!important}
+  #doacoes .donation-v55__row--total{margin-top:8px!important;padding-top:9px!important}
+  #doacoes .donation-v55__row--total strong{font-size:25px!important}
+  #doacoes .donation-v55__submit{margin:11px 0 0!important;min-height:47px!important}
+  #doacoes .donation-v55__availability{margin-top:7px!important;font-size:12px!important}
+  #doacoes .donation-v55__security{margin-top:10px!important;padding-top:10px!important;font-size:11px!important}
+}
+@media(max-width:350px){
+  #doacoes .donation-v55__amount-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
