@@ -140,53 +140,49 @@ videos.forEach(video=>video.addEventListener('play',()=>videos.filter(v=>v!==vid
 
 
 
-// V5.9: no celular, mostra primeiro a apresentação e a doação;
-// o conteúdo complementar aparece somente por escolha do visitante.
+// V5.10: celular com apresentação + doação, sem cartão extra no rodapé.
+// O conteúdo complementar abre pelo botão da apresentação ou pelo menu.
 (() => {
-  const main=document.getElementById('conteudo');
-  const hero=document.getElementById('inicio');
-  const donations=document.getElementById('doacoes');
-  const more=document.getElementById('mobile-more-card');
-  const toggle=document.getElementById('mobile-more-toggle');
-  const mobile=matchMedia('(max-width:767px)');
-  if(!main||!hero||!donations||!more||!toggle)return;
-  let expanded=false;
-  const sync=()=>{
-    if(mobile.matches){
-      hero.insertAdjacentElement('afterend',donations);
-      donations.insertAdjacentElement('afterend',more);
-      document.documentElement.classList.toggle('mobile-more-open',expanded);
-    }else{
-      main.insertBefore(donations,more);
+  const main = document.getElementById('conteudo');
+  const hero = document.getElementById('inicio');
+  const donations = document.getElementById('doacoes');
+  const mobile = matchMedia('(max-width:767px)');
+  if (!main || !hero || !donations) return;
+  let expanded = false;
+
+  function sync() {
+    if (mobile.matches) {
+      hero.insertAdjacentElement('afterend', donations);
+      document.documentElement.classList.toggle('mobile-more-open', expanded);
+    } else {
+      main.appendChild(donations);
       document.documentElement.classList.remove('mobile-more-open');
     }
-    toggle.setAttribute('aria-expanded',String(expanded));
-    toggle.innerHTML=expanded
-      ? 'Recolher conteúdo <span aria-hidden="true">−</span>'
-      : 'Ver conteúdo completo <span aria-hidden="true">+</span>';
     updateUI();
-  };
-  toggle.addEventListener('click',()=>{
-    expanded=!expanded;
+  }
+
+  function openFor(hash) {
+    if (!mobile.matches || !hash || !hash.startsWith('#')) return;
+    const id = decodeURIComponent(hash.slice(1));
+    if (!['proposta', 'historia', 'galeria', 'acoes', 'noticias', 'projetos'].includes(id)) return;
+    expanded = true;
     sync();
-    if(expanded)document.getElementById('proposta')?.scrollIntoView({behavior:'auto',block:'start'});
-    else more.scrollIntoView({behavior:'auto',block:'start'});
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', () => openFor(link.getAttribute('href')));
   });
-  const openFor=(hash)=>{
-    const id=decodeURIComponent(hash.slice(1));
-    if(!mobile.matches||!['proposta','historia','galeria','acoes','noticias','projetos'].includes(id))return;
-    expanded=true;sync();
-  };
-  document.querySelectorAll('a[href^="#"]').forEach(link=>{
-    link.addEventListener('click',()=>openFor(link.getAttribute('href')));
-  });
-  document.querySelectorAll('[data-open-more]').forEach(btn=>{
-    btn.addEventListener('click',()=>{expanded=true;sync();
-      document.getElementById('proposta')?.scrollIntoView({behavior:'auto',block:'start'});
+
+  document.querySelectorAll('[data-open-more]').forEach(button => {
+    button.addEventListener('click', () => {
+      expanded = true;
+      sync();
+      document.getElementById('acoes')?.scrollIntoView({ behavior: 'auto', block: 'start' });
     });
   });
-  if(location.hash)openFor(location.hash);
-  mobile.addEventListener('change',sync);
+
+  if (location.hash) openFor(location.hash);
+  mobile.addEventListener('change', sync);
   sync();
 })();
 
